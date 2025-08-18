@@ -30,5 +30,5 @@ bash <(curl -fsSL https://raw.githubusercontent.com/mpushkarev/mac-cleaner/main/
 Для удаления просто выполните:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/mpushkarev/mac-cleaner/main/crazycheck/uninstall.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/mpushkarev/mac-cleaner/main/uninstall.sh)
 ```
