@@ -30,5 +30,5 @@ Just run `free-my-mac` in any directory.
 To remove mac-cleaner, simply run:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/mpushkarev/mac-cleaner/main/crazycheck/uninstall.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/mpushkarev/mac-cleaner/main/uninstall.sh)
 ```
