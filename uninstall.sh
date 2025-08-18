@@ -31,7 +31,7 @@ fi
 
 # ==== Functions ====
 is_installed() { 
-    [ -f "$SCRIPT_PATH" ] || grep -q "alias crazycheck=" "$SHELL_RC" 2>/dev/null
+    [ -f "$SCRIPT_PATH" ] || grep -q "alias free-my-mac=" "$SHELL_RC" 2>/dev/null
 }
 
 remove_files() {
@@ -41,11 +41,11 @@ remove_files() {
 }
 
 remove_alias() {
-    if grep -q "alias crazycheck=" "$SHELL_RC" 2>/dev/null; then
+    if grep -q "alias free-my-mac=" "$SHELL_RC" 2>/dev/null; then
         if [[ "$OSTYPE" == "darwin"* ]]; then
-            sed -i '' "/^alias crazycheck=/d" "$SHELL_RC"
+            sed -i '' "/^alias free-my-mac=/d" "$SHELL_RC"
         else
-            sed -i "/^alias crazycheck=/d" "$SHELL_RC"
+            sed -i "/^alias free-my-mac=/d" "$SHELL_RC"
         fi
     fi
 }
