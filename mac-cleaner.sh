@@ -1,13 +1,25 @@
 #!/bin/bash
 
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[0;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
+# ==== Colors ====
+BOLD="\033[1m"
+BRED="\033[0;91m"
+BGREEN="\033[0;92m"
+BYELLOW="\033[0;93m"
+BBLUE="\033[0;94m"
+BCYAN="\033[0;96m"
+NC="\033[0m"
 
+# ==== Colorful Log Tags ====
+run()   { echo -e "[${BYELLOW}RUN${NC}] $*"; }
+ok()    { echo -e "[${BGREEN}OK${NC}] $*"; }
+info()  { echo -e "[${BBLUE}INFO${NC}] $*"; }
+warn()  { echo -e "[${BYELLOW}WARN${NC}] $*"; }
+err()   { echo -e "[${BRED}ERR${NC}] $*"; }
+fail()  { echo -e "[${BRED}FAIL${NC}] $*"; }
+
+# ==== Determine OS ====
 if [[ "$OSTYPE" != "darwin"* ]]; then
-    echo -e "[${RED}ERR${NC}] Looks like you're not on macOS. Nice try :)"
+    err "Looks like you're not on macOS. Nice try :)"
     exit 1
 fi
 
@@ -20,13 +32,13 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         *)
-            echo -e "[${RED}ERR${NC}] Unknown argument: $1"
+            err "Unknown argument: $1"
             exit 1
             ;;
     esac
 done
 
-echo -e "[${YELLOW}RUN${NC}] Working..."
+run "Working..."
 
 FREE_BEFORE=$(df -k ~ | tail -1 | awk '{print $4}')
 
@@ -36,7 +48,7 @@ rm -rf ~/Library/Metadata/* 2>/dev/null
 rm -rf ~/Library/DuetExpertCenter/* 2>/dev/null
 
 if [ "$PURGE" = true ]; then
-    echo -e "[${BLUE}INFO${NC}] Purge mode enabled..."
+    warn "Purge mode enabled..."
 
     rm -rf ~/Library/Group\ Containers/group.com.apple.CoreSpeech/ 2>/dev/null
     rm -rf ~/Library/Group\ Containers/6N38VWS5BX.ru.keepcoder.Telegram/stable/logs/ 2>/dev/null
@@ -60,7 +72,7 @@ else
 fi
 
 if [ "$FREED_KIB" -le 0 ]; then
-    echo -e "[${BLUE}INFO${NC}] Nothing to clean, no disk space freed"
+    info "Nothing to clean, no disk space freed"
 else
-    echo -e "[${GREEN}OK${NC}] Freed $FREED"
+    ok "Freed $FREED"
 fi
