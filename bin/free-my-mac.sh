@@ -29,6 +29,7 @@ APP_DIR="$(cd "$BIN_DIR/.." >/dev/null 2>&1 && pwd -P)"
 source "$APP_DIR/lib/utils.sh"
 source "$APP_DIR/lib/cleaner.sh"
 source "$APP_DIR/lib/stats.sh"
+source "$APP_DIR/lib/update.sh"
 
 version() {
   cat "$APP_DIR/VERSION"
@@ -70,7 +71,7 @@ case "$ACTION" in
   -v | --version) version ;;
   help) usage ;;
   stats | stat) stats_show ;;
-  update) echo 444;;
-  uninstall) bash "$APP_DIR/scripts/uninstall.sh";;
+  update) get_update ;;
+  uninstall) bash "$APP_DIR/scripts/uninstall.sh" ;;
   *) log_err "Unknown \"$ACTION\" :(" && exit 1 ;;
 esac
