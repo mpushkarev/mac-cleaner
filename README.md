@@ -1,34 +1,49 @@
-lang: **en** | [ru](README.ru.md)
-
 # 🧹 mac-cleaner
 
-Minimal macOS clutter cleanup tool — removes caches and trash.
+lang: **en** | [ru](README.ru.md)
+
+Minimal macOS clutter cleanup tool — only for School 21 Macs
 
 ## ✨ Features
 
-- Clears user caches and trash.
-- Works via one simple command.
-- Shows how much space was freed.
-- Easily installed and removed via shell scripts.
+- Clears user caches and trash
+- Works via one simple command
+- Shows how much space was freed
+- Tracks lifetime cleanup statistics
 
 ## ⚡ 3-second installation
 
 Just run this command in your terminal:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/mpushkarev/mac-cleaner/main/install.sh)
+curl -fsSL https://raw.githubusercontent.com/mpushkarev/mac-cleaner/main/scripts/install.sh | bash
 ```
 
-After installation, restart your terminal to use the `free-my-mac` command from any directory.
+After installation, **restart your terminal** and use the `free-my-mac` command from any directory.
 
 ## 🛠️ Usage
 
-Just run `free-my-mac` in any directory.
+Run `free-my-mac` in any directory.
+By default (without flags), it performs a **soft clean**.
+
+```bash
+# Default: Soft clean (safe caches only)
+free-my-mac
+
+# Purge clean ONLY (deep clean)
+free-my-mac -p
+
+# Full clean (both soft and purge combined)
+free-my-mac -sp
+
+# View lifetime cleanup statistics
+free-my-mac stats
+```
 
 ## 🗑️ Uninstall
 
 To remove mac-cleaner, simply run:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/mpushkarev/mac-cleaner/main/uninstall.sh)
+free-my-mac uninstall
 ```
