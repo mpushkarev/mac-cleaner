@@ -121,7 +121,7 @@ main() {
 
   if _is_installed; then
     log_err "Already installed!"
-    read -rp "▐ Reinstall anyway? [Y/n]: " answer
+    read -rp "▐ Reinstall anyway? [Y/n]: " answer < /dev/tty
     if [[ ! "${answer:-y}" =~ ^[Yy]$ ]]; then
       log_info "Aborted" && exit 0
     fi
