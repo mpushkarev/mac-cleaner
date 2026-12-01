@@ -69,8 +69,8 @@ case "$ACTION" in
   -sp | -ps) cleaner_soft && cleaner_purge ;;
   -v | --version) version ;;
   help) usage ;;
-  stats) stats_show ;;
+  stats | stat) stats_show ;;
   update) echo 444;;
-  uninstall) echo 555;;
+  uninstall) bash "$APP_DIR/scripts/uninstall.sh";;
   *) log_err "Unknown \"$ACTION\" :(" && exit 1 ;;
 esac
