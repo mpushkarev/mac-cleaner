@@ -72,6 +72,12 @@ _get_app_repo() { TEMP_DIR="$(mktemp -d)" && git clone --depth 1 --branch "$REPO
 
 _is_installed() { [[ -L "$LINK_PATH" && -d "$SHARE_PATH" ]]; }
 
+_confirm() {
+  local answer
+  read -rp "▐ $1 [Y/n]: " answer < /dev/tty
+  [[ "${answer:-y}" =~ ^[Yy]$ ]]
+}
+
 _install() {
   mkdir -p "$HOME/.local/share" "$LOCAL_BIN"
   rm -rf "$SHARE_PATH"
@@ -115,23 +121,16 @@ _remove_legacy() {
 main() {
   _print_header "$CYAN" "$APP_NAME installer"
 
-  if ! _is_s21_mac; then
-    log_fail "This app supports School 21 Macs only!" && exit 1
-  fi
+  _is_s21_mac || { log_fail "This app supports School 21 Macs only!"; exit 1; }
 
   if _is_installed; then
     log_err "Already installed!"
-    read -rp "▐ Reinstall anyway? [Y/n]: " answer
-    if [[ ! "${answer:-y}" =~ ^[Yy]$ ]]; then
-      log_info "Aborted" && exit 0
-    fi
+    _confirm "Reinstall anyway?" || { log_info "Aborted"; exit 0; }
   fi
 
   log_run "Downloading repository..."
 
-  if ! _get_app_repo; then
-    log_fail "Download failed :(" && exit 1
-  fi
+  _get_app_repo || { log_fail "Download failed :("; exit 1; }
 
   log_run "Installing app..."
 
